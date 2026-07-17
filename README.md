@@ -23,7 +23,7 @@ flowchart LR
 
 In this stage the goal is to get the main components of the program to work properly. This means using the program to:
 
-- Get data from Fingrid.
+- Get data from [porssisahko.net](https://porssisahko.net)
 - Use the data to define times when electricity should be used.
 - Use the program to control Raspberry Pi's GPIO pins to control relays.
 
