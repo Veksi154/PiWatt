@@ -32,6 +32,7 @@ def cache_prices(prices):
         os.mkdir(folder)
     with open(file, 'w') as f:
         json.dump(prices, f, indent=2)
+    log_actions(__name__, "INFO", "Succsessfully wrote files to cache" )
         
 def read_cache():
     """Returns a list of cached dictionaries for ex.:

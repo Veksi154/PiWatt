@@ -20,7 +20,7 @@ def log_actions(module, level, message):
     day = datetime.datetime.now().day             
     
     folder = Path(__file__).parent / ".log"
-    file = folder / f"{module}_{year}-{month}-{day}.log"
+    file = folder / f"{module}_{year}-{month:02d}-{day:02d}.log"
     if not folder.exists():
         os.mkdir(folder)
     
