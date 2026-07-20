@@ -5,41 +5,46 @@ import json
 import os
 
 def get_electricity_prices():
+    """Returns a list of dictionaries for ex.:
+    Return: {'price': 1.507, 'startDate': '2026-07-17T06:00:00.000Z', 'endDate': '2026-07-17T06:14:59.999Z'}
     """
-    Returns a list of dictionaries for ex.:
+    try:
+        log_actions(__name__, "DEBUG", "API Call for electricity prices from porssisahko.net" )
+        prices = requests.get('https://api.porssisahko.net/v2/latest-prices.json').json()
+        log_actions(__name__, "INFO", "got prices from API" )
 
-        return: {'price': 1.507, 'startDate': '2026-07-17T06:00:00.000Z', 'endDate': '2026-07-17T06:14:59.999Z'}
-    """
-    log_actions("API Call for electricity prices from porssisahko.net")
-    prices = requests.get('https://api.porssisahko.net/v2/latest-prices.json').json()
-    return prices['prices']
+    except:
+        log_actions(__name__, "ERROR", "Could not get price information from API")
+        return False
     
+    return prices['prices']
+
 def cache_prices(prices):
-    """
-    Caches the prices to a local file for later use.
+    """Caches prices to a local file for later use.
+    Args:
+        prices: list of dictionaries containing price data    
+    
     """
     folder = Path(__file__).parent / ".temp"
     file = folder / "cache.json"
-    log_actions(f"Caching electricity prices to {file}")
+    log_actions(__name__, "DEBUG", f"Caching electricity prices to {file}")
     if not folder.exists():
         os.mkdir(folder)
     with open(file, 'w') as f:
         json.dump(prices, f, indent=2)
         
 def read_cache():
-    """
-    Returns a list of dictionaries for ex.:
-
-        return: {'price': 1.507, 'startDate': '2026-07-17T06:00:00.000Z', 'endDate': '2026-07-17T06:14:59.999Z'}
+    """Returns a list of cached dictionaries for ex.:
+    Return: {'price': 1.507, 'startDate': '2026-07-17T06:00:00.000Z', 'endDate': '2026-07-17T06:14:59.999Z'}
     """
     folder = Path(__file__).parent / ".temp"
     file = folder / "cache.json"    
-    log_actions(f"Reading electricity prices from {file}")
+    log_actions(__name__, "DEBUG", f"Reading electricity prices from {file}")
     try:
         with open (file, 'r') as f:
             prices = json.load(f)
-        log_actions(f"SUCCESS - Read electrivity prices from {file}")
+        log_actions(__name__, "INFO", f"Succsess reading electricity prices from {file}")
         return prices
     except FileNotFoundError:
-        log_actions(f"ERROR - Reading electricity prices form {file} failed. File Not Found")
+        log_actions(__name__, "ERROR", f"Couldn't read electricity prices form {file} failed. File Not Found")
         return False
