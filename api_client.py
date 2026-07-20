@@ -36,7 +36,7 @@ def cache_prices(prices):
     """
     folder = Path(__file__).parent / ".temp"
     file = folder / "cache.json"
-    log_actions(__name__, "DEBUG", f"Caching electricity prices to {file}")
+    log_actions(__name__, "INFO", f"Caching electricity prices to {file}")
     if not folder.exists():
         os.mkdir(folder)
     with open(file, 'w') as f:
@@ -55,7 +55,7 @@ def read_cache():
     """
     folder = Path(__file__).parent / ".temp"
     file = folder / "cache.json"    
-    log_actions(__name__, "DEBUG", f"Reading electricity prices from {file}")
+    log_actions(__name__, "INFO", f"Reading electricity prices from {file}")
     try:
         with open (file, 'r') as f:
             prices = json.load(f)
