@@ -1,5 +1,8 @@
 import requests
-import datetime
+import functions
+from pathlib import Path 
+import json
+import os
 
 def get_electricity_prices():
     """
@@ -7,14 +10,19 @@ def get_electricity_prices():
 
         return: {'price': 1.507, 'startDate': '2026-07-17T06:00:00.000Z', 'endDate': '2026-07-17T06:14:59.999Z'}
     """
-
     prices = requests.get('https://api.porssisahko.net/v2/latest-prices.json').json()
-    log_actions("Got electricity prices from porssisahko.net")
+    functions.log_actions("Got electricity prices from porssisahko.net")
     return prices['prices']
     
-
-def log_actions(message):
-    folder = __file__.strip(f"{__name__}.py")
-    file = f"{folder}/.log"
-    with open(file, "a") as log:
-        log.write(f"{datetime.datetime.now()} - {message}\n")
+def cache_prices(prices):
+    """
+    Caches the prices to a local file for later use.
+    """
+    folder = Path(__file__).parent / ".temp"
+    file = folder / "cache.json"
+    functions.log_actions(f"Caching electricity prices to {file}")
+    if not folder.exists():
+        os.mkdir(folder)
+    with open(file, 'w') as f:
+        json.dump(prices, f, indent=2)
+    
