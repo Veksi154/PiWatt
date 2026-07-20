@@ -1,6 +1,6 @@
 from functions import log_actions
 import api_client
-from pathlib import Path
+import scheduler
 
 def main():    
     ## Architecture
