@@ -17,10 +17,13 @@ def main():
     # [ ] Hardware controll...
     log_actions("main", "INFO", "Program started")
     prices = api_client.get_electricity_prices()
-    if prices == False:
-        prices=api_client.read_cache()
-    else:
+    if prices != False:
         api_client.cache_prices(prices)
+    elif prices == False:
+        prices=api_client.read_cache()
+        
+        
+    
 
 if __name__ == "__main__":
     main()

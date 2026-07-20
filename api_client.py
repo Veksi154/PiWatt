@@ -1,3 +1,6 @@
+# API_Client
+# Program for hadeling API calls
+
 import requests
 from functions import log_actions
 from pathlib import Path 
@@ -5,8 +8,14 @@ import json
 import os
 
 def get_electricity_prices():
-    """Returns a list of dictionaries for ex.:
-    Return: {'price': 1.507, 'startDate': '2026-07-17T06:00:00.000Z', 'endDate': '2026-07-17T06:14:59.999Z'}
+    """Returns a list of dictionaries for electricity prises (snt / KWh). NOTE!! startDate and endDate timestaps are UTC time:
+    
+    Note: Will return newest 48h price data. After 14:00 finnish time will contain price data for the next day if there is no delay from Nord Pool.
+    
+    Return: 
+        - 'price': 1.507
+        - 'startDate': '2026-07-17T06:00:00.000Z'
+        - 'endDate': '2026-07-17T06:14:59.999Z'
     """
     try:
         log_actions(__name__, "DEBUG", "API Call for electricity prices from porssisahko.net" )
@@ -35,8 +44,14 @@ def cache_prices(prices):
     log_actions(__name__, "INFO", "Succsessfully wrote files to cache" )
         
 def read_cache():
-    """Returns a list of cached dictionaries for ex.:
-    Return: {'price': 1.507, 'startDate': '2026-07-17T06:00:00.000Z', 'endDate': '2026-07-17T06:14:59.999Z'}
+    """Returns a list of dictionaries for electricity prises (snt / KWh). NOTE!! startDate and endDate timestaps are UTC time:
+    
+    Note: cache data may not be up to date and needs to bee compared against real time, to make sure price data is not out of date
+    
+    Return: 
+        - 'price': 1.507
+        - 'startDate': '2026-07-17T06:00:00.000Z'
+        - 'endDate': '2026-07-17T06:14:59.999Z' 
     """
     folder = Path(__file__).parent / ".temp"
     file = folder / "cache.json"    

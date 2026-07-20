@@ -1,3 +1,6 @@
+## Functions
+## Place for functions taht don't go under any other module
+
 import datetime
 from pathlib import Path
 import os
